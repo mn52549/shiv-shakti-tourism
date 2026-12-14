@@ -10,6 +10,7 @@ import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminLayout from "./layouts/AdminLayout";
 import PublicLayout from "./layouts/PublicLayout";
+import ScrollToTop from "./components/ScrollToTop";
 
 import AdminLogin from "./pages/AdminLogin";
 import Dashboard from "./pages/Dashboard";
@@ -38,18 +39,15 @@ function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <Routes>
+        <ScrollToTop />
 
+        <Routes>
           {/* PUBLIC WEBSITE */}
           <Route path="/" element={<PublicLayout />}>
             <Route index element={<PublicHome />} />
-            <Route
-  path="vehicles"
-  element={<PublicVehicles />}
-/>
+            <Route path="vehicles" element={<PublicVehicles />} />
             <Route path="trips" element={<PublicTrips />} />
             <Route path="contact" element={<PublicContact />} />
-
           </Route>
 
           {/* ADMIN LOGIN */}
@@ -86,7 +84,6 @@ function App() {
             path="*"
             element={<Navigate to="/" replace />}
           />
-
         </Routes>
       </AuthProvider>
     </BrowserRouter>
